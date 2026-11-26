@@ -1,0 +1,19 @@
+﻿# binaries
+*.exe
+*.out
+fss
+app
+
+# env
+.env
+
+# uploads
+uploads/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+Thumbs.db
+Desktop.ini
