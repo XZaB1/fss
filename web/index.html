@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Storage Service</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <h1>File Storage Service</h1>
+    </header>
+
+    <main>
+        <!-- загрузка -->
+        <section class="card">
+            <h2>Загрузка файлов</h2>
+                <div class="upload-row">
+                    <label for="fileInput" class="file-label">
+                        <span class="file-label-icon">+</span>
+                        Выбрать файлы
+                    </label>
+                    <input type="file" id="fileInput" multiple class="file-input-hidden">
+                    <span id="fileInputInfo" class="file-info">Файлы не выбраны</span>
+                    <button id="uploadBtn">Загрузить</button>
+                </div>
+            <div id="uploadStatus" class="status"></div>
+            <progress id="uploadProgress" value="0" max="100" hidden></progress>
+        </section>
+
+        <!--список -->
+        <section class="card">
+            <div class="list-header">
+                <h2>Список файлов</h2>
+                <div class="actions">
+                    <button id="refreshBtn">Обновить список</button>
+                    <button id="deleteBtn" class="danger">Удалить выбранные</button>
+                </div>
+            </div>
+            <div id="listStatus" class="status"></div>
+            <table id="filesTable">
+                <thead>
+                    <tr>
+                        <th class="col-check"><input type="checkbox" id="selectAll"></th>
+                        <th>Имя</th>
+                        <th>Размер</th>
+                        <th>Дата загрузки</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="filesBody">
+                    <tr><td colspan="5" class="empty">Загрузка...</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="/app.js"></script>
+</body>
+</html>
