@@ -9,26 +9,6 @@
 - **Frontend:** чистый HTML/CSS/JS (без сборки)
 - **Контейнеризация:** Docker, Docker Compose
 
-## Структура проекта
-
-.
-├── cmd/server/ # точка входа
-├── internal/
-│ ├── config/ # конфигурация из env
-│ ├── db/ # подключение к PostgreSQL (с retry)
-│ ├── models/ # структуры данных
-│ ├── repository/ # слой работы с БД
-│ ├── handlers/ # HTTP-хендлеры
-│ └── storage/ # работа с файловой системой
-├── web/ # frontend (HTML/CSS/JS)
-├── resources/schema.sql # схема БД (применяется автоматически при первом старте)
-├── Dockerfile # multi-stage сборка
-├── docker-compose.yml
-├── .env.example
-└── README.md
-
-
-
 ## Быстрый старт
 
 ### Требования
@@ -65,7 +45,7 @@ docker compose down            # остановить, данные сохран
 docker compose down -v         # остановить и удалить volume с БД (сброс)
 
 Примеры
-bash
+
 # Список файлов
 curl http://localhost:8081/api/files
 
@@ -87,9 +67,11 @@ json
 Операция не прерывается, если какой-то ID не найден — ошибка возвращается для конкретного ID.
 
 Тесты
-bash
+
 go test ./...
 С подробным выводом:
 
-bash
+
 go test -v ./...
+
+Тесты не требуют запущенного PostgreSQL или Docker — используются mock-репозиторий и временные директории
